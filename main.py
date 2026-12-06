@@ -4,6 +4,8 @@ LINE = "The typo said 'pubic' instead of 'public' and tab 23 is the HR policy on
 
 
 def main():
+    if not LINE or LINE.strip() == "" or "\n" in LINE or "\r" in LINE or not 1 <= len(LINE) <= 200:
+        raise ValueError("entry text must be a single non-blank line of 1-200 characters")
     out_dir = (
         os.environ.get("MAKEFUN_OUTPUT_DIR")
         or os.environ.get("OUTPUT_DIR")
